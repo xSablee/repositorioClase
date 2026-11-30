@@ -34,7 +34,6 @@ public class EJ8 {
 
 	private static String metodoTranscriptorDeFrase(String cadenaAModificar) {
 		boolean[] siVocalArray = null;
-		boolean flagDelBucle = false;
 		String cadenaModificada = "", vocales = "AEIOU";
 		// StringBuilder cadenaModificadaSB;
 
@@ -43,33 +42,29 @@ public class EJ8 {
 		siVocalArray = new boolean[cadenaAModificar.length()];
 
 		for (int i = 0; i < cadenaAModificar.length(); i++) {
-			for (int j = 0; j < vocales.length() && !flagDelBucle; j++) {
-				if (cadenaAModificar.charAt(i) == vocales.charAt(j)) {
-					flagDelBucle = true;
-				}
-				if (flagDelBucle) {
-					siVocalArray [i] = true;
-				} else {
-					siVocalArray [i] = false;
-				}
+			if (cadenaAModificar.charAt(i) == vocales.charAt(0) || cadenaAModificar.charAt(i) == vocales.charAt(1)
+					|| cadenaAModificar.charAt(i) == vocales.charAt(2) || cadenaAModificar.charAt(i) == vocales.charAt(3)
+					|| cadenaAModificar.charAt(i) == vocales.charAt(4)) {
+				siVocalArray[i] = true;
+			} else {
+				siVocalArray[i] = false;
 			}
-
 		}
 
 		for (int i = 0; i < siVocalArray.length; i++) {
 			if (!siVocalArray[i]) {
 				cadenaModificada += cadenaAModificar.charAt(i);
-				// cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
+				//cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
 			}
 		}
 
 		for (int i = 0; i < siVocalArray.length; i++) {
 			if (siVocalArray[i]) {
 				cadenaModificada += cadenaAModificar.charAt(i);
-				// cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
+				//cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
 			}
 		}
-		// cadenaModificada = cadenaModificadaSB.toString;
+		//cadenaModificada = cadenaModificadaSB.toString;
 		return cadenaModificada;
 	}
 
