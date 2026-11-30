@@ -14,54 +14,62 @@ public class EJ8 {
 
 	public static void main(String[] args) {
 		String cadenaAModificar = "", cadenaModificada;
-		boolean tieneSoloConsonantesYVocales = true;
+		boolean tieneSoloConsonantesYVocalesYEspacios = true;
 
 		do {
 			System.out.println("Introduce frase:");
 			cadenaAModificar = teclado.nextLine();
 
-			for (int i = 0; i < cadenaAModificar.length() && tieneSoloConsonantesYVocales; i++) {
+			for (int i = 0; i < cadenaAModificar.length() && tieneSoloConsonantesYVocalesYEspacios; i++) {
 				if (!(Character.isLetter(cadenaAModificar.charAt(i)) || cadenaAModificar.charAt(i) == ' ')) {
-					tieneSoloConsonantesYVocales = false;
+					tieneSoloConsonantesYVocalesYEspacios = false;
 				}
 			}
-		} while (!tieneSoloConsonantesYVocales);
+		} while (!tieneSoloConsonantesYVocalesYEspacios || cadenaAModificar.equals(""));
 
 		cadenaModificada = metodoTranscriptorDeFrase(cadenaAModificar);
 
-		System.out.println("El string o frase modificada es: " + cadenaModificada);
+		System.out.println("El string o frase modificada es: " + cadenaModificada.toLowerCase());
 	}
 
 	private static String metodoTranscriptorDeFrase(String cadenaAModificar) {
 		boolean[] siVocalArray = null;
-		String cadenaModificada = "";
+		boolean flagDelBucle = false;
+		String cadenaModificada = "", vocales = "AEIOU";
+		// StringBuilder cadenaModificadaSB;
 
 		cadenaAModificar = cadenaAModificar.replace(" ", "");
 		cadenaAModificar = cadenaAModificar.toUpperCase();
 		siVocalArray = new boolean[cadenaAModificar.length()];
 
 		for (int i = 0; i < cadenaAModificar.length(); i++) {
-			if (cadenaAModificar.charAt(i) == 'A' || cadenaAModificar.charAt(i) == 'E'
-					|| cadenaAModificar.charAt(i) == 'I' || cadenaAModificar.charAt(i) == 'O'
-					|| cadenaAModificar.charAt(i) == 'U') {
-				siVocalArray[i] = true;
-			} else {
-				siVocalArray[i] = false;
+			for (int j = 0; j < vocales.length() && !flagDelBucle; j++) {
+				if (cadenaAModificar.charAt(i) == vocales.charAt(j)) {
+					flagDelBucle = true;
+				}
+				if (flagDelBucle) {
+					siVocalArray [i] = true;
+				} else {
+					siVocalArray [i] = false;
+				}
 			}
+
 		}
 
 		for (int i = 0; i < siVocalArray.length; i++) {
 			if (!siVocalArray[i]) {
 				cadenaModificada += cadenaAModificar.charAt(i);
+				// cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
 			}
 		}
 
 		for (int i = 0; i < siVocalArray.length; i++) {
 			if (siVocalArray[i]) {
 				cadenaModificada += cadenaAModificar.charAt(i);
+				// cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
 			}
 		}
-
+		// cadenaModificada = cadenaModificadaSB.toString;
 		return cadenaModificada;
 	}
 
