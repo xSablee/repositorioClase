@@ -33,18 +33,24 @@ public class EJ8 {
 	}
 
 	private static String metodoTranscriptorDeFrase(String cadenaAModificar) {
-		boolean[] siVocalArray = null;
+		boolean[] siVocalArray = new boolean[cadenaAModificar.length()];
 		String cadenaModificada = "", vocales = "AEIOU";
-		// StringBuilder cadenaModificadaSB;
+		StringBuilder sbcadenaModificada = new StringBuilder(cadenaModificada);
+		StringBuilder sbcadenaAModificar = new StringBuilder(cadenaAModificar.toUpperCase());
+		int posicion = 0;
+		
+		posicion = sbcadenaAModificar.indexOf(" ");
+		while (posicion != -1) {
+			sbcadenaAModificar.replace(posicion, posicion+1, "");
+			posicion = sbcadenaAModificar.indexOf(" ");
+		}
+			
+		siVocalArray = new boolean[sbcadenaAModificar.length()];
 
-		cadenaAModificar = cadenaAModificar.replace(" ", "");
-		cadenaAModificar = cadenaAModificar.toUpperCase();
-		siVocalArray = new boolean[cadenaAModificar.length()];
-
-		for (int i = 0; i < cadenaAModificar.length(); i++) {
-			if (cadenaAModificar.charAt(i) == vocales.charAt(0) || cadenaAModificar.charAt(i) == vocales.charAt(1)
-					|| cadenaAModificar.charAt(i) == vocales.charAt(2) || cadenaAModificar.charAt(i) == vocales.charAt(3)
-					|| cadenaAModificar.charAt(i) == vocales.charAt(4)) {
+		for (int i = 0; i < sbcadenaAModificar.length(); i++) {
+			if (sbcadenaAModificar.charAt(i) == vocales.charAt(0) || sbcadenaAModificar.charAt(i) == vocales.charAt(1)
+					|| sbcadenaAModificar.charAt(i) == vocales.charAt(2) || sbcadenaAModificar.charAt(i) == vocales.charAt(3)
+					|| sbcadenaAModificar.charAt(i) == vocales.charAt(4)) {
 				siVocalArray[i] = true;
 			} else {
 				siVocalArray[i] = false;
@@ -53,18 +59,16 @@ public class EJ8 {
 
 		for (int i = 0; i < siVocalArray.length; i++) {
 			if (!siVocalArray[i]) {
-				cadenaModificada += cadenaAModificar.charAt(i);
-				//cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
+				sbcadenaModificada.append(sbcadenaAModificar.charAt(i));
 			}
 		}
 
 		for (int i = 0; i < siVocalArray.length; i++) {
 			if (siVocalArray[i]) {
-				cadenaModificada += cadenaAModificar.charAt(i);
-				//cadenaModificadaSB.append(cadenaAmodificar.chartAt(i);
+				sbcadenaModificada.append(sbcadenaAModificar.charAt(i));
 			}
 		}
-		//cadenaModificada = cadenaModificadaSB.toString;
+		cadenaModificada = sbcadenaModificada.toString();
 		return cadenaModificada;
 	}
 
