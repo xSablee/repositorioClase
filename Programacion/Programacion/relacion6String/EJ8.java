@@ -68,8 +68,10 @@ public class EJ8 {
 				sbcadenaModificada.append(sbcadenaAModificar.charAt(i));
 			}
 		}
+		
 		cadenaModificada = sbcadenaModificada.toString();
 		return cadenaModificada;
+		
 	}
 
 }
