@@ -24,21 +24,25 @@ public class EJ10 {
 	public static void main(String[] args) {
 		String[] urls = new String[10];
 		boolean urlsCorrectas;
+		boolean [] separacionesCorrectas = new boolean[urls.length];
 
 		urlsCorrectas = false;
 		solicitarPaginasWeb(urls);
-		urlsCorrectas = validacionDeSeparacionesPorPuntos(urls);
+		urlsCorrectas = validacionDeSeparacionesPorPuntos(urls, separacionesCorrectas);
 	}
 
-	private static boolean validacionDeSeparacionesPorPuntos(String[] urls) {
+	private static boolean validacionDeSeparacionesPorPuntos(String[] urls, boolean[] separacionesCorrectas) {
 		boolean validacionDeSeparacionesPorPuntos = true;
 		String[] sbSeparacionesUrl = null;
 
-		for (int i = 0; i < urls.length && validacionDeSeparacionesPorPuntos; i++) { // comprobamos que tiene 2 puntos
+		for (int i = 0; i < urls.length; i++) { // comprobamos que tiene 2 puntos
 			sbSeparacionesUrl = urls[i].split("\\.", -1);
 			if (sbSeparacionesUrl.length != 3) {
 				System.out.println("La direccion url " + (i + 1) + " es errónea, tiene más de 2 puntos");
 				validacionDeSeparacionesPorPuntos = false;
+				separacionesCorrectas[i] = false;
+			} else {
+				separacionesCorrectas[i] = true;
 			}
 		}
 		return validacionDeSeparacionesPorPuntos;
