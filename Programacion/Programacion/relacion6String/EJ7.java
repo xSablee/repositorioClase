@@ -22,12 +22,12 @@ public class EJ7 {
 	private static int calcularVocales(String frase) {
 		int numeroDeVocalesDistinas = 0;
 		String vocales = new String("AEIOUÁÉÍÓÚ");
-		for (int i = 0; i < vocales.length()/2; i++) {
-			if ((frase.toUpperCase().contains(vocales.substring(i,i+1))) || (frase.toUpperCase().contains(vocales.substring((i+vocales.indexOf("Á")),(i+vocales.indexOf("Á"))+1)))) {
-				numeroDeVocalesDistinas ++;
+		for (int i = 0; i < vocales.length() / 2; i++) {
+			if ((frase.toUpperCase().contains(vocales.substring(i, i + 1))) || (frase.toUpperCase()
+					.contains(vocales.substring((i + vocales.indexOf("Á")), (i + vocales.indexOf("Á")) + 1)))) {
+				numeroDeVocalesDistinas++;
 			}
 		}
-				
 		return numeroDeVocalesDistinas;
 	}
 
