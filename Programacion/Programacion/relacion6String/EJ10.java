@@ -16,10 +16,10 @@
 
 package relacion6String;
 
-import java.util.Iterator;
 import java.util.Scanner;
 
 public class EJ10 {
+	private static final String PROTOCOLO = "http://www";
 	private static Scanner teclado = new Scanner(System.in);
 
 	public static void main(String[] args) {
@@ -43,9 +43,10 @@ public class EJ10 {
 					System.out.println(
 							"Error en la dirección de Url, debe empezar por una letra y contener únicamente letras y números");
 				}
-				formatoFinalCorrecto = validacionFinalUrl(urls, i); //vamos a poner que tenga que tener 2 a 3 de longitud y que sean solo letras
+				formatoFinalCorrecto = validacionFinalUrl(urls, i); // vamos a poner que tenga que tener 2 a 3 de
+																	// longitud y que sean solo letras
 				if (!formatoFinalCorrecto) {
-					System.out.println("Error en el final de la url, debe de tener");
+					System.out.println("Error en el final de la url");
 				}
 			} else {
 				System.out.println("Error, la url debe tener 2 '.'");
@@ -60,25 +61,27 @@ public class EJ10 {
 	}
 
 	private static void metodoParaMostrarElTotalDeUrlsCorrectasEIncorrectas(String[] urls, boolean[] booleanUrls) {
-		StringBuilder salidasCorrectas = new StringBuilder ("Las siguientes salidas son correctas:\n");
-		StringBuilder salidasIncorrectas = new StringBuilder ("Las siguientes salidas son incorrectas:\n");
-		
+		StringBuilder salidasCorrectas = new StringBuilder("Las siguientes salidas son correctas:");
+		StringBuilder salidasIncorrectas = new StringBuilder("Las siguientes salidas son incorrectas:");
+
 		for (int i = 0; i < booleanUrls.length; i++) {
 			if (booleanUrls[i]) {
-				salidasCorrectas.append("\n→ "+ urls[i]); 
+				salidasCorrectas.append("\n→ " + urls[i]);
 			} else {
-				salidasIncorrectas.append("\n→ " + urls[i]); 
+				salidasIncorrectas.append("\n→ " + urls[i]);
 			}
 		}
-		System.out.print(salidasCorrectas);
-		System.out.print(salidasIncorrectas);
+		System.out.println();
+		System.out.print("\n" + salidasCorrectas.toString());
+		System.out.println();
+		System.out.print("\n" + salidasIncorrectas.toString());
 	}
 
 	private static boolean validacionFinalUrl(String[] urls, int i) {
 		boolean formatoFinalCorrecto = true;
-		String finalUrl = new String (urls[i].substring(urls[i].lastIndexOf(".")+1));
-		
-		if (finalUrl.length() !=2 && finalUrl.length() !=3) {
+		String finalUrl = new String(urls[i].substring(urls[i].lastIndexOf(".") + 1));
+
+		if (finalUrl.length() != 2 && finalUrl.length() != 3) {
 			formatoFinalCorrecto = false;
 		} else {
 			for (int j = 0; j < finalUrl.length() && formatoFinalCorrecto; j++) {
@@ -87,7 +90,7 @@ public class EJ10 {
 				}
 			}
 		}
-		
+
 		return formatoFinalCorrecto;
 	}
 
@@ -95,7 +98,7 @@ public class EJ10 {
 		boolean formatoDireccionCorrecto = true;
 		String direccionUrl = new String(urls[i].substring((urls[i].indexOf(".") + 1), (urls[i].lastIndexOf("."))));
 
-		if (!Character.isLetter(direccionUrl.charAt(0))) {
+		if (direccionUrl.length() == 0 || (!Character.isLetter(direccionUrl.charAt(0)))) {
 			formatoDireccionCorrecto = false;
 		} else {
 			if (direccionUrl.length() == 1) {
@@ -115,7 +118,7 @@ public class EJ10 {
 		boolean formatoCorrectoComienzo = true;
 		String cominezoUrl = new String(urls[i].substring(0, (urls[i].indexOf("."))));
 
-		if (!cominezoUrl.equals("http://www")) {
+		if (!cominezoUrl.equals(PROTOCOLO)) {
 			formatoCorrectoComienzo = false;
 		}
 
