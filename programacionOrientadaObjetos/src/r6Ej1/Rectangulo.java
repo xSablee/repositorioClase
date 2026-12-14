@@ -69,7 +69,7 @@ public class Rectangulo {
 			String errorLongitudOAncho = "La longitud del rectángulo debe ser superior a 0 y menor a 20";
 			System.out.println(errorLongitudOAncho);
 		}
-		
+
 	}
 
 	public double getPerimetro() {
@@ -84,7 +84,7 @@ public class Rectangulo {
 		this.area = this.longitud * this.ancho;
 	}
 
-		public void calcularPerimetro() {
-			this.perimetro = 2 * this.longitud + 2 * this.ancho;
-		}
+	public void calcularPerimetro() {
+		this.perimetro = 2 * this.longitud + 2 * this.ancho;
+	}
 }
