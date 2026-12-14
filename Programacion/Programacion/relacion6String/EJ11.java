@@ -26,23 +26,48 @@ public class EJ11 {
 				"tristeza", "miedo", "sorpresa", "calma", "amigo", "familia", "hermano", "abuelo", "vecino", "ciudad",
 				"pueblo", "puente", "carretera", "edificio", "espejo", "llave", "moneda", "mochila", "paraguas",
 				"tijeras", "martillo", "pincel", "lampara", "almohada" };
-		char[] intento = new char [NUMERO_MAXIMO_DE_FALLOS];
+		String intento;
+		int fallos = 0;
+		boolean palabraAcertada = false;
+		boolean hayFallo = false;
+		StringBuilder visualizacionPalabraSecretaUsuario;
+		
 		
 		palabraSecreta = escogerPalabraSecreta(listadoDePalabrasPosibles).toUpperCase();
-		for (int i = 0; i < NUMERO_MAXIMO_DE_FALLOS; i++) {
-			intento[i] = entradaUsuario(palabraSecreta,i);
-		}
+		visualizacionPalabraSecretaUsuario = new StringBuilder(palabraSecreta);
+		visualizacionPalabraSecretaUsuario.replaceAll("_");
+		System.out.println(visualizacionPalabraSecretaUsuario.toString());
+		
+		do {
+			intento = entradaUsuario(palabraSecreta, fallos);
+			hayFallo = validarSiIntentoEstaEnPalabraSecreta(intento,palabraSecreta, visualizacionPalabraSecretaUsuario);
+			if (hayFallo) {
+				fallos++;
+			}
+		} while (fallos<7 || palabraAcertada);
+			
+			
 	}
 
-	private static char entradaUsuario(String palabraSecreta, int i) {
+	private static boolean validarSiIntentoEstaEnPalabraSecreta(String intento, String palabraSecreta, StringBuilder visualizacionPalabraSecretaUsuario) {
+		boolean hayFallo;
+		
+		if (!palabraSecreta.contains(intento)) {
+			hayFallo = true;
+		} else {
+			visualizacionPalabraSecretaUsuario.replace(palabraSecreta.indexOf(intento),palabraSecreta.indexOf(intento)+1, intento);
+		}
+		
+		return hayFallo;
+	}
+
+	private static String entradaUsuario(String palabraSecreta, int fallos) {
 		String intento;
 		
 		do {
-			System.out.println("Introduzca letra o vocal, este es su intento número " + (i+1) + " de " + NUMERO_MAXIMO_DE_FALLOS);
+			System.out.println("Introduzca letra o vocal, este es su intento número " + (fallos+1) + " de " + NUMERO_MAXIMO_DE_FALLOS);
 			intento = teclado.nextLine().toUpperCase();
-		} while (intento.length() == 1 && Character.isLetter(intento.charAt(0)));
-		
-		
+		} while (intento.length() != 1 || Character.isLetter(intento.charAt(0)));
 		return intento;
 	}
 
