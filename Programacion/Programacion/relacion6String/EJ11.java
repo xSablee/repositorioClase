@@ -26,33 +26,53 @@ public class EJ11 {
 				"tristeza", "miedo", "sorpresa", "calma", "amigo", "familia", "hermano", "abuelo", "vecino", "ciudad",
 				"pueblo", "puente", "carretera", "edificio", "espejo", "llave", "moneda", "mochila", "paraguas",
 				"tijeras", "martillo", "pincel", "lampara", "almohada" };
-		String letraIntento;
-		StringBuilder letrasVocalesYaIntroducidas = new StringBuilder();
-		boolean palabraAdivinada = false;
-		int i = 0;
+		String intento;
+		int fallos = 0;
+		boolean palabraAcertada = false;
+		boolean hayFallo;
+		StringBuilder visualizacionPalabraSecretaUsuario = new StringBuilder();
 
 		palabraSecreta = escogerPalabraSecreta(listadoDePalabrasPosibles).toUpperCase();
-		do {
-			letraIntento = entradaUsuario(palabraSecreta);
-			if (palabraSecreta.indexOf(letraIntento) != -1) {
-				letrasVocalesYaIntroducidas.append(letraIntento);
-			} else if (letrasVocalesYaIntroducidas.indexOf(letraIntento) != 1) {
-				System.out.println("Letra o vocal previamente inroducida");
-			} else {
-				System.out.println("Letra o vocal correcta");
-			}
-		} while (i < 7 && palabraAdivinada);
+		for (int i = 0; i < palabraSecreta.length(); i++) {
+			visualizacionPalabraSecretaUsuario.append('_');
+		}
+		System.out.println(visualizacionPalabraSecretaUsuario);
 
+		do {
+			intento = entradaUsuario(palabraSecreta, fallos);
+			hayFallo = validarSiIntentoEstaEnPalabraSecreta(intento, palabraSecreta,
+					visualizacionPalabraSecretaUsuario);
+			if (hayFallo) {
+				fallos++;
+			}
+			System.out.println(visualizacionPalabraSecretaUsuario);
+			palabraAcertada = visualizacionPalabraSecretaUsuario.toString().equals(palabraSecreta);
+		} while (fallos < NUMERO_MAXIMO_DE_FALLOS && !palabraAcertada);
 	}
 
-	private static String entradaUsuario(String palabraSecreta, int i) {
+	private static boolean validarSiIntentoEstaEnPalabraSecreta(String intento, String palabraSecreta,
+			StringBuilder visualizacionPalabraSecretaUsuario) {
+		int posicion = palabraSecreta.indexOf(intento);
+		if (posicion == -1) {
+			return true;
+		}
+
+		for (int i = posicion; i < palabraSecreta.length(); i = palabraSecreta.indexOf(intento, i + 1)) {
+			if (i != -1) {
+				visualizacionPalabraSecretaUsuario.setCharAt(i, intento.charAt(0));
+			}
+		}
+		return false;
+	}
+
+	private static String entradaUsuario(String palabraSecreta, int fallos) {
 		String intento;
 
 		do {
-			System.out.println("Introduzca letra o vocal, este es su intento número " + (i + 1) + " de "
+			System.out.println("Introduzca letra o vocal, este es su intento número " + (fallos + 1) + " de "
 					+ NUMERO_MAXIMO_DE_FALLOS);
 			intento = teclado.nextLine().toUpperCase();
-		} while (intento.length() == 1 && Character.isLetter(intento.charAt(0)));
+		} while (intento.length() != 1 || !Character.isLetter(intento.charAt(0)));
 
 		return intento;
 	}
