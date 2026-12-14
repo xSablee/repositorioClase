@@ -5,7 +5,7 @@
 //Introduce límite: 50
 //Hay 2 números aleatorios superiores a 50
 
-package arrays;
+package relacion5_Arrays;
 
 import java.util.Scanner;
 

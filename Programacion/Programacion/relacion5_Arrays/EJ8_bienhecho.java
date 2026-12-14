@@ -5,7 +5,7 @@
 //◦ Listado de personas Vip ordenadas alfabéticamente. Debe crearse un array con los vip y usar
 //Arsys.sort
 
-package arrays;
+package relacion5_Arrays;
 
 import java.util.Arrays;
 import java.util.Scanner;

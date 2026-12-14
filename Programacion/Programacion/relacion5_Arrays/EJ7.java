@@ -3,7 +3,7 @@
 //Las barras del diagrama se pueden dibujar a base de asteriscos o cualquier otro carácter. Se considera
 //que las temperaturas estarán entre 0 y 45 grados.
 
-package arrays;
+package relacion5_Arrays;
 
 import java.util.Scanner;
 

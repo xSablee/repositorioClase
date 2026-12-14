@@ -9,7 +9,7 @@
 //4. Encuentra la posición (índice, contando desde 1) del primer vídeo que el usuario saltó casi al
 //instante (menos de 10 segundos).
 
-package arrays;
+package relacion5_Arrays;
 
 import java.util.Arrays;
 

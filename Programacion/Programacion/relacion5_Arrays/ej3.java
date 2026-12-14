@@ -2,7 +2,7 @@
 //String[] mochila = {"Espada de Madera", "Poción de Vida", "Escudo", "Manzana", , "Pico de Hierro"};
 //Realizar un programa que solicite un objeto e indique si está o no en la mochila. Usa equals para
 //comparar String
-package arrays;
+package relacion5_Arrays;
 
 import java.util.Scanner;
 

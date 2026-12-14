@@ -2,7 +2,7 @@
 //introducirlas todas deben mostrarse en orden inverso (de la más reciente a la menos). Utiliza un array
 //de String.
 
-package arrays;
+package relacion5_Arrays;
 
 import java.util.Scanner;
 

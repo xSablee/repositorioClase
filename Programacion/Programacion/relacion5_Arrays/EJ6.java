@@ -2,7 +2,7 @@
 //crear una combinación de 6 números diferentes entre 1 y 49. Pista: realiza un método estaEnArray
 //que busque el número antes de introducirlo en el array.
 
-package arrays;
+package relacion5_Arrays;
 
 import java.util.Arrays;
 import java.util.Scanner;

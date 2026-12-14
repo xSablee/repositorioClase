@@ -10,7 +10,7 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class EJ11 {
-	private static Scanner teclado = new Scanner (System.in);
+	private static Scanner teclado = new Scanner(System.in);
 	private static final int NUMERO_MAXIMO_DE_FALLOS = 7;
 
 	public static void main(String[] args) {
@@ -26,23 +26,34 @@ public class EJ11 {
 				"tristeza", "miedo", "sorpresa", "calma", "amigo", "familia", "hermano", "abuelo", "vecino", "ciudad",
 				"pueblo", "puente", "carretera", "edificio", "espejo", "llave", "moneda", "mochila", "paraguas",
 				"tijeras", "martillo", "pincel", "lampara", "almohada" };
-		char[] intento = new char [NUMERO_MAXIMO_DE_FALLOS];
-		
+		String letraIntento;
+		StringBuilder letrasVocalesYaIntroducidas = new StringBuilder();
+		boolean palabraAdivinada = false;
+		int i = 0;
+
 		palabraSecreta = escogerPalabraSecreta(listadoDePalabrasPosibles).toUpperCase();
-		for (int i = 0; i < NUMERO_MAXIMO_DE_FALLOS; i++) {
-			intento[i] = entradaUsuario(palabraSecreta,i);
-		}
+		do {
+			letraIntento = entradaUsuario(palabraSecreta);
+			if (palabraSecreta.indexOf(letraIntento) != -1) {
+				letrasVocalesYaIntroducidas.append(letraIntento);
+			} else if (letrasVocalesYaIntroducidas.indexOf(letraIntento) != 1) {
+				System.out.println("Letra o vocal previamente inroducida");
+			} else {
+				System.out.println("Letra o vocal correcta");
+			}
+		} while (i < 7 && palabraAdivinada);
+
 	}
 
-	private static char entradaUsuario(String palabraSecreta, int i) {
+	private static String entradaUsuario(String palabraSecreta, int i) {
 		String intento;
-		
+
 		do {
-			System.out.println("Introduzca letra o vocal, este es su intento número " + (i+1) + " de " + NUMERO_MAXIMO_DE_FALLOS);
+			System.out.println("Introduzca letra o vocal, este es su intento número " + (i + 1) + " de "
+					+ NUMERO_MAXIMO_DE_FALLOS);
 			intento = teclado.nextLine().toUpperCase();
 		} while (intento.length() == 1 && Character.isLetter(intento.charAt(0)));
-		
-		
+
 		return intento;
 	}
 
