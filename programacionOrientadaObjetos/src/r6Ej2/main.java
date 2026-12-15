@@ -1,101 +1,72 @@
-//2. Realizar un programa que permita gestionar el saldo de una cuenta corriente. Una vez introducido el
-//saldo inicial, se mostrará un menú que permitirá efectuar las siguientes operaciones:
-//1 Hacer un reintegro, se pedirá la cantidad a retirar.
-//2 Hacer un ingreso, se pedirá la cantidad a ingresar.
-//3 Consultar el saldo y el número de reintegros e ingresos realizados.
-//4 Finalizar las operaciones. Debe confirmar si realmente desea salir e informar del saldo al final de
-//todas las operaciones.
-//Debe realizarse una clase Cuenta y la clase Principal.
 package r6Ej2;
 
 import java.util.Scanner;
 
 public class main {
 	private static Scanner teclado = new Scanner(System.in);
-	private static final String[] posiblesRespuestas = { "Si", "Sí", "si", "SI", "SÍ", "sí" };
 
 	public static void main(String[] args) {
-		
-		solicitarSaldoInicial();
+		Cuenta cuenta1 = solicitarSaldoInicial();
 		menuGeneral(cuenta1);
 	}
 
-	private static void solicitarSaldoInicial() {
-		String solicitarSaldoInicial = "¿Cuánto dinero desea ingresar?";
+	private static Cuenta solicitarSaldoInicial() {
+		double saldoInicial;
 		
-		System.out.println(solicitarSaldoInicial);
-		Cuenta cuenta1 = new Cuenta(Double.parseDouble(teclado.nextLine()));
+		System.out.println("Introduzca el saldo inicial de la cuenta:");
+		saldoInicial = Double.parseDouble(teclado.nextLine());
+		return new Cuenta(saldoInicial);
 	}
 
 	private static void menuGeneral(Cuenta cuenta1) {
-		String preguntarAccion = "¿Que acción desea realizar?" + "\n1.Ingreso" + "\n2.Reintegro"
-				+ "\n3.Mirar número de ingresos" + "\n4.Mirar número de reintegros"
-				+ "\n (Escriba 1,2,3 o 4 para la acción que desee realizar)";
-		int reintegroOReingreso;
-		do {
-			do {
-				System.out.println(preguntarAccion);
-				reintegroOReingreso = Integer.parseInt(teclado.nextLine());
-			} while (reintegroOReingreso != 1 && reintegroOReingreso != 2 && reintegroOReingreso != 3
-					&& reintegroOReingreso != 4);
+		String preguntarAccion = "\n¿Qué acción desea realizar?" + "\n1. Hacer un reintegro" + "\n2. Hacer un ingreso"
+				+ "\n3. Consultar saldo, ingresos y reintegros" + "\n4. Finalizar operaciones"
+				+ "\n(Escriba 1, 2, 3 o 4):";
 
-			switch (reintegroOReingreso) {
+		int opcion;
+		boolean salir = false;
+
+		do {
+			System.out.println(preguntarAccion);
+			opcion = Integer.parseInt(teclado.nextLine());
+
+			switch (opcion) {
 			case 1:
-				menuIngresos();
+				menuReintegros(cuenta1);
 				break;
 			case 2:
-				menuReintegros();
+				menuIngresos(cuenta1);
 				break;
 			case 3:
-				cuenta1.getNumIngresos();
+				System.out.println(cuenta1.toString());
 				break;
 			case 4:
-				cuenta1.getNumReintegros();
+				salir = confirmarSalida();
 				break;
 			default:
+				System.out.println("Opción no válida. Por favor, elija entre 1 y 4.");
 				break;
 			}
-			continuarOperaciones();
-		} while (condition);
-		
+		} while (!salir);
+
+		System.out.println("Operaciones finalizadas. Saldo final de la cuenta: " + cuenta1.getSaldo() + " €");
 	}
 
-	private static void menuReintegros() {
-		String preguntarCantidadARetirar = "¿Qué cantidad desea retirar?";
-		double cantidadRetirar;
-
-		System.out.println(preguntarCantidadARetirar);
-		cantidadRetirar = Double.parseDouble(teclado.nextLine());
-
+	private static void menuReintegros(Cuenta cuenta1) {
+		System.out.println("¿Qué cantidad desea retirar?");
+		double cantidadRetirar = Double.parseDouble(teclado.nextLine());
 		cuenta1.sacarDinero(cantidadRetirar);
 	}
 
-	private static void menuIngresos() {
-		String preguntarCantidadAIngresar = "¿Qué cantidad desea ingresar";
-		double cantidadIngresar;
-		
-		System.out.println(preguntarCantidadAIngresar);
-		cantidadIngresar = Double.parseDouble(teclado.nextLine());
-		
-		cuenta1.
-		
+	private static void menuIngresos(Cuenta cuenta1) {
+		System.out.println("¿Qué cantidad desea ingresar?");
+		double cantidadIngresar = Double.parseDouble(teclado.nextLine());
+		cuenta1.ingresarDinero(cantidadIngresar);
 	}
 
-	private static boolean continuarOperaciones() {
-		String stFinalizarOperacion;
-		String salidaFinalizarOperacion = "¿Desea salir?";
-		boolean finalizarOperacion = false;
-
-		do {
-			System.out.println(salidaFinalizarOperacion);
-			stFinalizarOperacion = teclado.nextLine();
-			for (int i = 0; i < posiblesRespuestas.length && !finalizarOperacion; i++) {
-				if (stFinalizarOperacion.equals(posiblesRespuestas[i])) {
-					finalizarOperacion = true;
-				}
-			}
-		} while (!finalizarOperacion);
-
+	private static boolean confirmarSalida() {
+		System.out.println("¿Realmente desea salir? (S/N)");
+		String respuesta = teclado.nextLine().trim();
+		return respuesta.equalsIgnoreCase("si") || respuesta.equalsIgnoreCase("sí") || respuesta.equalsIgnoreCase("s");
 	}
-
 }
